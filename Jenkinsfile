@@ -6,6 +6,7 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
+        PATH = "C:\\Users\\Manasagowda\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
     }
     stages {
         stage('Checkout Code') {
