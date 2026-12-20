@@ -1,1 +1,37 @@
-pipeline {    agent any    options { skipDefaultCheckout() }    environment {        REGISTRY = "localhost:5000"        IMAGE_NAME = "abh-app"    }    stages {        stage('1. Checkout Code') {            steps { checkout scm }        }        stage('2. Application Build and Test') {            steps { bat 'python test.py' }        }        stage('3. Build and Tag Docker Image') {            steps {                bat 'docker build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'            }        }        stage('4. Push Image to Registry') {            steps {                bat 'docker push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'            }        }    }    post {        success {            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"        }    } }
+pipeline {
+    agent any
+    options {
+        skipDefaultCheckout()
+    }
+    environment {
+        REGISTRY = "localhost:5000"
+        IMAGE_NAME = "abh-app"
+    }
+    stages {
+        stage('Checkout Code') {
+            steps {
+                checkout scm
+            }
+        }
+        stage('Application Build and Test') {
+            steps {
+                bat 'python test.py'
+            }
+        }
+        stage('Build Docker Image') {
+            steps {
+                bat 'docker build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
+            }
+        }
+        stage('Push Image to Registry') {
+            steps {
+                bat 'docker push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
+            }
+        }
+    }
+    post {
+        success {
+            echo "Pipeline succeeded!"
+        }
+    }
+}
